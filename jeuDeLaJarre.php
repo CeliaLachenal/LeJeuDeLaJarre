@@ -22,18 +22,31 @@ Demandez au joueur un niveau de difficulté :
 
 $jarres = ["clé", "clé", "serpent", "clé", "clé"];
 shuffle($jarres);
- 
 
-$index = ((int)readline ("Choisissez choisissez une jarre : 1, 2 , 3, 4 ou 5 \n"))-1;
+
+$index = ((int)readline("Choisissez choisissez une jarre : 1, 2 , 3, 4 ou 5 \n")) - 1;
 /* echo $index . "\n"; */
 
+$counter = 0;
 
-if($jarres[$index] === "clé"){
+
+/* if ($jarres[$index] === "clé") {
   echo "Bravo tu à trouvé une clé ! \n";
   print_r($jarres) . "\n";
 } else {
   echo "Perdu c'est une serpent ! \n";
-   print_r($jarres) . "\n";
+  print_r($jarres) . "\n";
 }
-
-?>
+ */
+for ($counter = 0; $counter < 4; $counter++) {
+  if ($jarres[$index] === "clé") {
+    $counter += 1;
+    echo "Bravo tu à trouvé une clé ! \n";
+    print_r($jarres) . "\n";
+    echo "Nombre de clés trouvées : " . $counter . "\n";
+    $index = ((int)readline("Choisissez choisissez une jarre : 1, 2 , 3, 4 ou 5 \n")) - 1;
+  } else {
+    echo "Perdu c'est une serpent ! \n";
+    print_r($jarres) . "\n";
+  }
+}
